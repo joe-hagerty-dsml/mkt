@@ -31,6 +31,10 @@ from __future__ import annotations
 
 from mkt.series import Cache, PriceSeries
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = ["Cache", "PriceSeries"]
+
+# mkt.grid is deliberately not imported here. It needs gridstatus, which
+# brings pandas, and importing mkt should not cost that for the two loaders
+# that do not use it: `from mkt import grid` when you want the other markets.

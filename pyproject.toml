@@ -12,6 +12,10 @@ license = { text = "MIT" }
 dependencies = ["numpy>=1.26"]
 
 [project.optional-dependencies]
+# The other seven markets, via gridstatus. An extra rather than a dependency:
+# mkt's own loaders are numpy-only and fetch with urllib, and a library that
+# wants a year of CAISO should not install pandas to get it.
+grid = ["gridstatus>=0.37", "pandas>=2.0"]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [tool.hatch.build.targets.wheel]
