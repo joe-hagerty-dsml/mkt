@@ -92,6 +92,30 @@ def test_an_iso_that_lacks_a_market_says_which_it_has():
         load_lmp("SPP", "AEC", datetime(2026, 1, 1), datetime(2026, 1, 2), market="RTH")
 
 
+def test_an_unknown_market_code_is_refused_before_a_real_one_is_tried():
+    with pytest.raises(UnsupportedMarket, match="market must be one of"):
+        load_lmp("PJM", "WESTERN HUB", datetime(2026, 1, 1), datetime(2026, 1, 2), market="DA")
+
+
+def test_every_refusal_works_without_the_extra_installed():
+    """The argument errors must not depend on gridstatus being importable.
+
+    All four are decidable from the dispatch table alone. Raising ImportError
+    instead sends the reader to install a package that would not have fixed
+    the call - so the validation runs before the client is constructed, and
+    this test is what holds that ordering in place.
+    """
+    calls = [
+        ("AESO", "anything", {}),
+        ("WECC", "x", {}),
+        ("ERCOT", "HB_WEST", {}),
+        ("SPP", "AEC", {"market": "RTH"}),
+    ]
+    for iso, node, kwargs in calls:
+        with pytest.raises((NoLocationalPrices, UnsupportedMarket)):
+            load_lmp(iso, node, datetime(2026, 1, 1), datetime(2026, 1, 2), **kwargs)
+
+
 # ======================================================================
 # timestamp conversion
 # ======================================================================

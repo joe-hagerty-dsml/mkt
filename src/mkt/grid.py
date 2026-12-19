@@ -2,8 +2,8 @@ r"""The other seven markets, via ``gridstatus``.
 
 ``mkt.caiso`` and ``mkt.ercot`` are hand-rolled because they encode findings
 those loaders earned: the CAISO ancillary regions that answer with structural
-zeros, the GMT columns that are the only unambiguous ones, the 31-day window
-OASIS caps a request at. There is no comparable finding to protect for the
+zeros, the GMT columns that are the only unambiguous ones, the month-ish span
+beyond which OASIS stops answering. There is no comparable finding to protect for the
 other seven markets, and a maintained library that tracks nine ISOs' endpoints
 is worth more than nine adapters this suite would have to chase. So these wrap
 `gridstatus <https://github.com/gridstatus/gridstatus>`_ and normalize its
@@ -169,7 +169,15 @@ def _require_gridstatus():
     return gridstatus
 
 
-def _iso(iso: str):
+def _code(iso: str) -> str:
+    """Resolve and validate an ISO name without importing ``gridstatus``.
+
+    Kept separate from the client construction so that every argument
+    refusal - an unknown ISO, a pool market, a market an ISO does not
+    publish - is reported the same way whether or not the extra is
+    installed. An ImportError in place of "SPP does not publish RTH" sends
+    the reader to install a package that would not have helped.
+    """
     code = iso.upper()
     if code == "AESO":
         raise NoLocationalPrices(
@@ -187,8 +195,12 @@ def _iso(iso: str):
         raise UnsupportedMarket(
             f"unknown ISO {iso!r}; gridstatus-backed markets are {SUPPORTED}.{hint}"
         )
+    return code
+
+
+def _client(code: str):
     gridstatus = _require_gridstatus()
-    return code, getattr(gridstatus, _CLASSES[code])()
+    return getattr(gridstatus, _CLASSES[code])()
 
 
 def _to_utc_naive(series: Any) -> np.ndarray:
@@ -240,7 +252,7 @@ def load_lmp(
     complete grid rather than being dropped, so
     :meth:`PriceSeries.coverage` can report them.
     """
-    code, client = _iso(iso)
+    code = _code(iso)
     if market not in MARKETS:
         raise UnsupportedMarket(f"market must be one of {sorted(MARKETS)}, got {market!r}")
     if market not in DISPATCH[code]:
@@ -249,7 +261,7 @@ def load_lmp(
         )
 
     method_name = DISPATCH[code][market]
-    frame = getattr(client, method_name)(date=start, end=end, verbose=False)
+    frame = getattr(_client(code), method_name)(date=start, end=end, verbose=False)
 
     if "Location" in frame.columns:
         frame = frame[frame["Location"].astype(str) == node]

@@ -2,6 +2,11 @@
 
 **Power market data: fetch, cache, normalize. No modelling.**
 
+[![ci](https://github.com/joe-hagerty-dsml/mkt/actions/workflows/ci.yml/badge.svg)](https://github.com/joe-hagerty-dsml/mkt/actions/workflows/ci.yml)
+[![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](https://www.python.org/downloads/)
+[![license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![code style](https://img.shields.io/badge/style-ruff-261230.svg)](https://github.com/astral-sh/ruff)
+
 Four libraries in this suite want the same prices. [`arb`](https://github.com/joe-hagerty-dsml/arb)
 scores a dispatch against them, [`nodal`](https://github.com/joe-hagerty-dsml/nodal)
 forecasts them, [`firm`](https://github.com/joe-hagerty-dsml/firm) needs the
@@ -90,3 +95,12 @@ pytest -m "not live"   # offline only, for CI without network
 
 The live test is there on purpose. A data package whose fetch is never
 exercised is tested everywhere except where it breaks.
+
+## Documentation
+
+| | |
+|---|---|
+| [Data architecture](docs/architecture.md) | The three layers, the `PriceSeries` contract, the four decisions, and how to add an ISO |
+| [CAISO](docs/caiso.md) | Endpoints, the LMP decomposition, the ancillary-region trap, nodes worth knowing |
+| [ERCOT](docs/ercot.md) | Credentials, hour-ending, the fall-back hour, and what is untested |
+| [The other seven markets](docs/grid.md) | Why two tiers, per-ISO market coverage, and what the gridstatus wrapper absorbs |
