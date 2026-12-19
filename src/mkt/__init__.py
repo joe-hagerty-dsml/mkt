@@ -9,7 +9,7 @@ wanting a year of CAISO had the choice of depending on a dispatch
 optimizer or writing the fetch again.
 
 What is here is only the fetch, the cache and the normalization. There
-is no modelling, deliberately: a package that both retrieves data and
+is no modeling, deliberately: a package that both retrieves data and
 has opinions about it is one that cannot be audited by looking at the
 data.
 

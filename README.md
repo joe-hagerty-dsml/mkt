@@ -1,6 +1,6 @@
 # mkt
 
-**Power market data: fetch, cache, normalize. No modelling.**
+**Power market data: fetch, cache, normalize. No modeling.**
 
 [![ci](https://github.com/joe-hagerty-dsml/mkt/actions/workflows/ci.yml/badge.svg)](https://github.com/joe-hagerty-dsml/mkt/actions/workflows/ci.yml)
 [![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](https://www.python.org/downloads/)
@@ -18,7 +18,7 @@ The loaders used to live inside `arb`, which made the one library that
 a year of CAISO had the choice of depending on a dispatch optimizer or writing
 the fetch a second time.
 
-There is no modelling here, deliberately. A package that both retrieves data
+There is no modeling here, deliberately. A package that both retrieves data
 and has opinions about it is one you cannot audit by looking at the data.
 
 ## Install

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "mkt"
 version = "0.1.0"
-description = "Power market data: fetch, cache and normalize. No modelling."
+description = "Power market data: fetch, cache and normalize. No modeling."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }

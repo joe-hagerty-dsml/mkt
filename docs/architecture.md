@@ -46,9 +46,9 @@ can tell which ISO filled an array is a consumer whose results depend on the
 ISO's publishing conventions, and a backtest that behaves differently depending
 on who published the prices is not measuring the strategy.
 
-**No modelling crosses the boundary either.** This package does not interpolate,
+**No modeling crosses the boundary either.** This package does not interpolate,
 does not de-spike, does not seasonally adjust and does not fill. Every one of
-those is a modelling choice with a defensible case, and every one of them is
+those is a modeling choice with a defensible case, and every one of them is
 somebody else's to make and to justify — if they live here, a disagreement
 between two studies becomes an argument about which layer introduced it.
 

@@ -1,4 +1,4 @@
-"""Loader behaviour, moved here with the loaders themselves.
+"""Loader behavior, moved here with the loaders themselves.
 
 These were arb's, back when arb owned the fetch. They test the contract
 every loader returns against and the ERCOT parsers, neither of which is
