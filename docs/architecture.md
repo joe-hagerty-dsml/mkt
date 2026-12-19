@@ -174,14 +174,16 @@ before a consumer can see it.
 
 ## Testing position
 
-Forty-five tests run offline against recorded shapes, because a suite that
+Forty-six tests run offline against recorded shapes, because a suite that
 needs a working internet connection fails for reasons unrelated to the code.
 They cover the parsing traps: blank is `nan` and not zero, hour-ending 24 is the
 last hour of its day, the repeated fall-back hour is separated by its flag,
 sub-hourly averages rather than samples, a truncated cache file is a miss.
 Three of them skip without pandas, which only the gridstatus tier needs.
 
-Five tests hit live endpoints and are marked rather than removed. A data
+Five tests hit live endpoints and are marked rather than removed. They pass
+against real CAISO, NYISO and SPP, which is the only check the dispatch table
+has had against gridstatus 0.37.0 that was not a reading of its source. A data
 package whose fetch is never exercised is tested everywhere except where it
 breaks. CI deselects them with `-m "not live"` — a red build caused by an ISO
 having a bad morning teaches the team to ignore red builds, which costs more
