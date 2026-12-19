@@ -199,7 +199,18 @@ def test_an_empty_result_passes_through_untouched():
 # ======================================================================
 # live
 # ======================================================================
+# The live tests need the extra as well as a network. Skipping rather than
+# failing when it is absent, because a missing optional dependency is not a
+# defect in this package and an ImportError here reads as one - the offline
+# tests already prove the refusals work without gridstatus installed.
+pytestmark_grid = pytest.mark.skipif(
+    __import__("importlib.util", fromlist=["util"]).find_spec("gridstatus") is None,
+    reason="needs: pip install 'mkt[grid]'",
+)
+
+
 @pytest.mark.live
+@pytestmark_grid
 def test_nyiso_day_ahead_lands_in_utc():
     """NYISO is keyless, so this is the cheapest real check of the whole path."""
     series = load_lmp(
@@ -219,6 +230,7 @@ def test_nyiso_day_ahead_lands_in_utc():
 
 
 @pytest.mark.live
+@pytestmark_grid
 def test_the_components_decompose_the_total():
     """LMP = energy + congestion + loss, which is what makes basis measurable."""
     window = (datetime(2026, 12, 10, tzinfo=UTC), datetime(2026, 12, 11, tzinfo=UTC))
@@ -234,6 +246,7 @@ def test_the_components_decompose_the_total():
 
 
 @pytest.mark.live
+@pytestmark_grid
 def test_spp_goes_through_the_named_method_path():
     series = load_lmp(
         "SPP",

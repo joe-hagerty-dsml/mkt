@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -94,3 +96,27 @@ class TestCacheRoot:
         c.put(key, [{"v": 1}])
         c.path(key).write_text('[{"v": 1')
         assert c.get(key) is None
+
+
+# ======================================================================
+# packaging
+# ======================================================================
+def test_the_two_declared_versions_agree():
+    """``mkt.__version__`` and ``pyproject.toml`` are one number.
+
+    They drifted in three packages here: a version bumped in one file and not
+    the other, so ``pip show`` and ``__version__`` reported different numbers
+    for every install in between, and a consumer pinning one was pinning the
+    other. Nothing in the suite was checking.
+
+    Compared against the source rather than the installed metadata, because a
+    stale editable install is an environment fault and this should fail only
+    when the tree is wrong.
+    """
+    import tomllib
+
+    import mkt
+
+    root = Path(__file__).resolve().parent.parent
+    declared = tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"]
+    assert declared == mkt.__version__
